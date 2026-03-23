@@ -1,0 +1,170 @@
+{
+  "full_name": "Sagar Deka",
+  "job_title": "AI/ML Software Engineer",
+  "summary": "AI/ML Software Engineer with strong experience designing and delivering impactful AI solutions in real-world environments. At Samsung, played a key role in advancing intelligent assistant capabilities and driving user engagement through innovative AI applications. Skilled in end-to-end development of intelligent systems, from data preparation, training to deployment. Passionate about building practical, multi modal AI that creates measurable value and enhances user experience.",
+  "contact": {
+    "email": "sagardekaofficial@gmail.com",
+    "phone": "+91-9101133964",
+    "location": "Nagaon, Assam 782426",
+    "linkedin": null,
+    "github": null,
+    "website": null
+  },
+  "skills": [
+    {
+      "category": "Programming Languages",
+      "skills": [
+        "Python",
+        "C",
+        "C++",
+        "Javascript",
+        "SQL"
+      ]
+    },
+    {
+      "category": "AI Skills",
+      "skills": [
+        "Machine Learning",
+        "Deep Learning",
+        "Generative AI",
+        "Computer Vision",
+        "Natural Language Processing",
+        "Exploratory Data Analysis",
+        "LLMs",
+        "Agentic AI",
+        "Vector Databases"
+      ]
+    },
+    {
+      "category": "Libraries",
+      "skills": [
+        "Numpy",
+        "Pandas",
+        "Matplotlib",
+        "Scikit-Learn",
+        "TensorFlow",
+        "PyTorch",
+        "Langchain",
+        "Langgraph",
+        "Fastapi",
+        "Flask",
+        "Gradio",
+        "Streamlit"
+      ]
+    },
+    {
+      "category": "Tools",
+      "skills": [
+        "Excel",
+        "Tableau",
+        "Git",
+        "Docker",
+        "AWS EC2",
+        "AWS ECS",
+        "AWS Sagemaker",
+        "AWS S3",
+        "Weight & Bias",
+        "MLFlow"
+      ]
+    },
+    {
+      "category": "Others",
+      "skills": [
+        "MLOps",
+        "OOPs",
+        "DBMS",
+        "DSA",
+        "System Design"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "title": "AI - ML Engineer",
+      "company": "Samsung Research And Development Institute",
+      "location": null,
+      "start_date": "Jun 2022",
+      "end_date": "Oct 2024",
+      "description": [
+        "Built and deployed a Galaxy Store recommendation system using engineered user/app features and an XGBoost ranking model, resulting in an 11% lift in click-through rate on personalized sections",
+        "Developed a shopping assistant for the Samsung Online Store by indexing product/document embeddings with FAISS and fine-tuning GPT-3.5 turbo and LLAMA 3.1 405B on internal Q&A data, reducing unresolved customer queries",
+        "Improved Bixby voice command success by fine-tuning Samsung's in-house ASR/TTS models (encoder-decoder Transformer architecture using log-Mel spectrogram input via encoder, autoregressive decoder) and adding a transformer-based intent classifier, achieving a 6-8% relative reduction in recognition errors",
+        "Delivered weekly time-series forecasts for Galaxy Store app categories using Prophet (including holiday/launch effects) to guide 'Featured' placements and increase conversion rates on curated app rows.",
+        "Led image-captioning data pipeline: curated paired image–text sets, performed data augmentation (resize, crop, blur, jitter), and trained a combined Vision Transformer (ViT) encoder + Transformer decoder model, improving caption relevance on internal validation.",
+        "Conducted model experimentation and tracking via MLflow and Weights & Biases, comparing logistic regression, decision tree, random forest, and neural-network baselines before selecting production models.",
+        "Collaborated with analytics teams to monitor key metrics including precision, recall, ROC-AUC and MAE, ensuring offline-to-online alignment of model performance.",
+        "Created and delivered presentation content for an internal AI Knowledge Transfer Program using PowerPoint, covering Deep Learning concepts such as CNN, RNN, LSTM, Transformers, Auto Encoder, and training methods like Supervised, Unsupervised, Semi-supervised, Deep Reinforcement Learning, and data pipelines, increasing training completion rates by approximately 32%"
+      ]
+    },
+    {
+      "title": "R&D Engineer Intern",
+      "company": "Samsung Research And Development Institute",
+      "location": null,
+      "start_date": "Jan 2022",
+      "end_date": "Jul 2022",
+      "description": [
+        "Developed and maintained ETL pipeline scripts to extract data from Samsung's PostgreSQL databases and external seller APIs (Amazon, Flipkart), processing over 10K+ records/day into a unified staging layer.",
+        "Automated ETL pipelines using Python + SQL + Airflow to ingest impressions, installs and review data of Galaxy store apps and produce cleaned, versioned feature tables for downstream ML."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech",
+      "subject": "Electronics and Instrumentation Engineering",
+      "institution": "NIT Silchar",
+      "start_date": "2018",
+      "end_date": "2022",
+      "grade": "7.6"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Large Language Model From Scratch",
+      "link": "https://github.com/SagarDeka-2299/LLM-GPT-2.0-124M-From-Scratch",
+      "description": [
+        "Implemented GPT-2 (124M) decoder-only Transformer from scratch with custom Byte Pair Encoding, attention mechanism, and multi-head causal attention.",
+        "Built complete language data processing and optimization pipeline for training and fine-tuning.",
+        "Fine-tuned for SMS spam classification, achieving 98% accuracy.",
+        "Deployed model on Hugging Face Space using a Streamlit web app for live demo."
+      ]
+    },
+    {
+      "name": "Data Warehouse and Analytics Project",
+      "link": "https://github.com/SagarDeka-2299/sql-data-warehouse-project",
+      "description": [
+        "Built a data warehouse in PostgreSQL using Medallion Data Architecture: Bronze (raw), Silver (cleaned), Gold (business-ready).",
+        "Made SQL-based ETL pipeline to ingest and process 60,000+ rows from ERP and CRM data, transforming into a unified star schema.",
+        "Created stored procedures and reusable views for data cleansing, integration."
+      ]
+    },
+    {
+      "name": "Realtime AI Voice Assistant",
+      "link": "https://github.com/SagarDeka-2299/AI-Voice-Assistant",
+      "description": [
+        "Designed and implemented a real-time AI voice assistant leveraging asynchronous producer–consumer architecture, integrating Voice Activity Detection model (Silero), Automatic Speech Recognition (Whisper), LLMs (OpenAI GPT-3.5), and Text to Speech (Coqui XTTS) for natural conversational flow.",
+        "Built FastAPI-based WebSocket server to enable live browser interactions with low-latency audio streaming.",
+        "Optimized system performance with CUDA-accelerated GPU inference."
+      ]
+    },
+    {
+      "name": "Hand Gesture Digit Classifier",
+      "link": "https://github.com/SagarDeka-2299/Hand-Gesture-Sign-Language-Digit-Classifier",
+      "description": [
+        "Built a CNN based image classifier using MobileNet and transfer learning for recognizing hand gesture sign language digits (0-9).",
+        "Achieved 92.9% accuracy and 0.996 ROC AUC on test data using Keras, TensorFlow, Matplotlib and scikit-learn.",
+        "Deployed an interactive Gradio web app for real-time image-based inference and class probability visualization."
+      ]
+    },
+    {
+      "name": "Classification model to predict driver attrition",
+      "link": "https://github.com/sagardeka-2299/loantap-customer-classification",
+      "description": [
+        "Trained driver attrition predictor with Random Forest and Gradient Boosted Decision Tree, achieving an ROC-AUC of 0.85.",
+        "Performed in-depth exploratory data analysis, generating actionable retention strategies that improved driver retention rates by 15%.",
+        "Utilized Python3 libraries such as Scikit Learn, Numpy, Matplotlib, Seaborn and Pandas to enhance data processing and model performance."
+      ]
+    }
+  ],
+  "certifications": []
+}

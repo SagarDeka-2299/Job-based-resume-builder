@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ data.full_name }} - Resume</title>
+    <link href="https://unpkg.com/@phosphor-icons/web" rel="stylesheet">
+    
+    {% if config.font_url %}
+    <link href="{{ config.font_url }}" rel="stylesheet">
+    {% endif %}
+    
+    <style>
+        @page {
+            margin: {{ config.margin_top }} {{ config.margin_right }} {{ config.margin_bottom }} {{ config.margin_left }};
+            size: {{ config.page_size }}; 
+        }
+        
+        :root {
+            --primary: {{ config.primary_color }};
+            --secondary: {{ config.secondary_color }};
+            --text: {{ config.text_color }};
+            --bg: {{ config.background_color }};
+            
+            --fs-name: {{ config.font_size_name }};
+            --fs-section: {{ config.font_size_section_header }};
+            --fs-sub: {{ config.font_size_subheader }};
+            --fs-body: {{ config.font_size_body }};
+            
+            --lh: {{ config.line_height }};
+            --gap-section: {{ config.section_gap }};
+            --gap-entry: {{ config.entry_gap }};
+        }
+
+        body {
+            font-family: {{ config.font_family }};
+            color: var(--text);
+            line-height: var(--lh);
+            font-size: var(--fs-body);
+            background: var(--bg);
+            margin: 0; padding: 0;
+        }
+
+        .no-break { page-break-inside: avoid; }
+        a { color: var(--primary); text-decoration: none; }
+
+        .header { 
+            border-bottom: 0.5mm solid var(--primary); 
+            padding-bottom: 3mm; 
+            margin-bottom: var(--gap-section); 
+        }
+        .name { 
+            font-size: var(--fs-name); 
+            font-weight: 700; 
+            color: var(--primary); 
+            line-height: 1.1; margin: 0; 
+        }
+        .role { 
+            font-size: var(--fs-sub); 
+            color: var(--secondary); 
+            margin-top: 2mm; font-weight: 400; 
+        }
+        
+        .contact-row { 
+            display: flex; flex-wrap: wrap; gap: 4mm; margin-top: 3mm; 
+            font-size: 0.9em; opacity: 0.9; 
+        }
+        .contact-item { display: flex; align-items: center; gap: 1mm; }
+        .contact-item i { color: var(--primary); font-size: 1.1em; }
+
+        .section { margin-bottom: var(--gap-section); }
+        .section-title {
+            font-size: var(--fs-section); 
+            font-weight: 700; 
+            text-transform: uppercase;
+            color: var(--primary); 
+            border-bottom: 0.25mm solid #e2e8f0; 
+            padding-bottom: 1mm; 
+            margin-bottom: 3mm;
+        }
+
+        .entry { margin-bottom: var(--gap-entry); }
+        .entry-header { 
+            display: flex; justify-content: space-between; align-items: baseline; 
+            font-weight: 700; 
+            font-size: var(--fs-sub); 
+        }
+        .entry-sub { 
+            font-weight: 600; font-size: 1em; 
+            color: var(--secondary); margin-bottom: 1mm; 
+        }
+        .entry-loc {
+            font-weight: 400; font-style: italic; font-size: 0.9em; margin-left: 1mm;
+        }
+        
+        .bullets { margin: 1mm 0 0 5mm; padding: 0; list-style-position: outside; }
+        .bullets li { margin-bottom: 1mm; text-align: justify; }
+
+        .skills-grid { display: flex; flex-direction: column; gap: 2mm; }
+        .skill-cat { font-weight: 700; font-size: 0.95em; color: var(--text); }
+        .skill-list span {
+            display: inline-block; background: #f1f5f9; padding: 1mm 3mm; 
+            border-radius: 1mm; font-size: 0.9em; margin-right: 1mm; 
+            border-bottom: 0.25mm solid var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="name">{{ data.full_name }}</div>
+        <div class="role">{{ data.job_title }}</div>
+        <div class="contact-row">
+            <div class="contact-item"><i class="ph ph-envelope"></i> {{ data.contact.email }}</div>
+            <div class="contact-item"><i class="ph ph-phone"></i> {{ data.contact.phone }}</div>
+            <div class="contact-item"><i class="ph ph-map-pin"></i> {{ data.contact.location }}</div>
+            {% if data.contact.linkedin %}
+            <div class="contact-item"><i class="ph ph-linkedin-logo"></i> <a href="{{ data.contact.linkedin }}">LinkedIn</a></div>
+            {% endif %}
+            {% if data.contact.github %}
+            <div class="contact-item"><i class="ph ph-github-logo"></i> <a href="{{ data.contact.github }}">GitHub</a></div>
+            {% endif %}
+            {% if data.contact.website %}
+            <div class="contact-item"><i class="ph ph-globe"></i> <a href="{{ data.contact.website }}">Portfolio</a></div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if data.summary %}
+    <div class="section">
+        <div class="section-title">Summary</div>
+        <div style="text-align: justify;">{{ data.summary }}</div>
+    </div>
+    {% endif %}
+
+    {% if data.skills %}
+    <div class="section no-break">
+        <div class="section-title">Skills</div>
+        <div class="skills-grid">
+            {% for cat in data.skills %}
+            <div>
+                <span class="skill-cat">{{ cat.category }}: </span>
+                <span class="skill-list">{% for skill in cat.skills %}<span>{{ skill }}</span>{% endfor %}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if data.experience %}
+    <div class="section">
+        <div class="section-title">Experience</div>
+        {% for job in data.experience %}
+        <div class="entry no-break">
+            <div class="entry-header">
+                <span>{{ job.title }}</span>
+                <span style="font-weight: 400; font-size: 0.9em;">
+                    {{ job.start_date }} - {{ job.end_date if job.end_date else 'Present' }}
+                </span>
+            </div>
+            <div class="entry-sub">
+                {{ job.company }} 
+                {% if job.location %} <span class="entry-loc">| {{ job.location }}</span>{% endif %}
+            </div>
+            <ul class="bullets">
+                {% for bullet in job.description %}<li>{{ bullet }}</li>{% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if data.projects %}
+    <div class="section">
+        <div class="section-title">Projects</div>
+        {% for proj in data.projects %}
+        <div class="entry no-break">
+            <div class="entry-header">
+                <span>{{ proj.name }} {% if proj.link %} <a href="{{ proj.link }}" style="font-size:0.9em; margin-left:2mm;"><i class="ph ph-link"></i></a>{% endif %}</span>
+            </div>
+            <ul class="bullets">
+                {% for bullet in proj.description %}<li>{{ bullet }}</li>{% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if data.education %}
+    <div class="section no-break">
+        <div class="section-title">Education</div>
+        {% for edu in data.education %}
+        <div class="entry">
+            <div class="entry-header">
+                <span>
+                    {{ edu.degree }}{% if edu.subject %} in {{ edu.subject }}{% endif %}
+                    {{ ' (' + edu.grade + ')' if edu.grade else '' }}
+                </span>
+                <span style="font-weight: 400; font-size: 0.9em;">
+                    {{ edu.start_date }} - {{ edu.end_date if edu.end_date else 'Present' }}
+                </span>
+            </div>
+            <div class="entry-sub">{{ edu.institution }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</body>
+</html>
